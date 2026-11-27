@@ -1,0 +1,58 @@
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+Backend: omp | Cores: 8 | Student: 230103262
+N_T1=5013760, BINS_T1=48, ITERS_T2=155160000, PAD_STRIDE=24
+ROWS_T3=137760, SKEW_MOD=37, GRID=448x576, omega=1.7800
+
+=== TASK 1: Histogram Race Forensics ===
+  Run  1: lost= 3417972  max|hist-ref|=71786
+  Run  2: lost= 3344675  max|hist-ref|=70220
+  Run  3: lost= 3406090  max|hist-ref|=72393
+  Run  4: lost= 3468373  max|hist-ref|=72958
+  Run  5: lost= 3377489  max|hist-ref|=70963
+  Run  6: lost= 3408406  max|hist-ref|=72164
+  Run  7: lost= 3398542  max|hist-ref|=71378
+  Run  8: lost= 3439097  max|hist-ref|=72279
+  Run  9: lost= 3451564  max|hist-ref|=72469
+  Run 10: lost= 3432192  max|hist-ref|=72123
+  Lost counts: min=3344675, max=3468373, mean=3414440
+  Max discrepancy observed: 72958
+  Safe kernel scaling:
+    1T: sum(hist)=5013760  worker_hits=[5013760]
+    2T: sum(hist)=5013760  worker_hits=[2506880, 2506880]
+    4T: sum(hist)=5013760  worker_hits=[1253440, 1253440, 1253440, 1253440]
+    8T: sum(hist)=5013760  worker_hits=[626720, 626720, 626720, 626720, 626720, 626720, 626720, 626720]
+
+=== TASK 2: False Sharing ===
+  1T: unpadded=  0.181s   padded=  0.178s
+  2T: unpadded=  0.189s   padded=  0.190s
+  4T: unpadded=  0.195s   padded=  0.195s
+  8T: unpadded=  0.295s   padded=  0.280s
+  8-thread padded vs unpadded speedup: 1.05x
+
+=== TASK 3: Workload Skew / Dynamic Scheduling ===
+  1T: static= 0.354s (imb= 1.00x)   balanced= 0.354s (imb= 1.00x)
+  2T: static= 0.183s (imb= 1.00x)   balanced= 0.182s (imb= 1.00x)
+  4T: static= 0.097s (imb= 1.00x)   balanced= 0.096s (imb= 1.00x)
+  8T: static= 0.082s (imb= 1.00x)   balanced= 0.082s (imb= 1.00x)
+
+=== TASK 4: Red-Black SOR PDE Solver ===
+  1T: time= 0.220s   final max_delta=5.128e-02
+  2T: time= 0.115s   final max_delta=5.128e-02
+  4T: time= 0.065s   final max_delta=5.128e-02
+  8T: time= 0.100s   final max_delta=5.128e-02
+  2T vs 1T  max|ΔU| = 0.000e+00
+  4T vs 1T  max|ΔU| = 0.000e+00
+  8T vs 1T  max|ΔU| = 0.000e+00
+  Speedup vs 1T: {2: 1.91, 4: 3.37, 8: 2.21}
+
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Danial Umirzakov",
+  "student_id": 230103262,
+  "omp_layer": "omp",
+  "cpu_cores": 8,
+  "verification_digest": "02248E8EB50B13DAD5A6"
+}
+
+DONE — all assertions passed.
